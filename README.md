@@ -12,6 +12,14 @@ Can put many theme folders of your choosing in the folder and combine the manife
 
 Included my custom Altimit theme and manifest in repo to use.
 
+## HAM Text in the main menu (build 2026-12-09 b)
+
+My revision of HAM (Human Activity Mimic v0.7, with the `.txt` file selector) is now built into the firmware as its own main-menu item, right after Bad USB, with its own icon. Stock firmware does not ship HAM at all.
+
+- The app lives at `/ext/apps/USB/ham_text.fap`, so it still shows under Apps -> USB too.
+- Put the text files you want it to type in `/ext/apps_data/ham_text/`. They are not bundled with the update and a firmware update never touches that folder; the app creates it and a default `profile.txt` on first launch.
+- The app itself is unchanged from https://github.com/AzzureSkyy/flipper-ham.
+
 ## Amiibo Browser in the main menu (build 2026-12-09)
 
 My Amiibo Browser (NFC Figure Browser v1.4) is now built into the firmware as its own main-menu item, right after NFC, with its own icon. No more Apps -> NFC -> scroll.
