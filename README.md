@@ -17,12 +17,12 @@ Included my custom Altimit theme and manifest in repo to use.
 My revision of HAM (Human Activity Mimic v0.7, with the `.txt` file selector) is now built into the firmware as its own main-menu item, right after Bad USB, with its own icon. Stock firmware does not ship HAM at all.
 
 - The app lives at `/ext/apps/USB/ham_text.fap`, so it still shows under Apps -> USB too.
-- Put the text files you want it to type in `/ext/apps_data/ham_text/`. They are not bundled with the update and a firmware update never touches that folder; the app creates it and a default `profile.txt` on first launch.
+- The text library (7 books) is bundled and installed to `/ext/apps_data/ham_text/`, the folder the app reads from. Files you add there yourself are kept, and the app's `profile.txt` (settings + last-picked book) is never shipped or overwritten.
 - The app itself is unchanged from https://github.com/AzzureSkyy/flipper-ham.
 
 ## Amiibo Browser in the main menu (build 2026-12-09)
 
-My Amiibo Browser (NFC Figure Browser v1.4) is now built into the firmware as its own main-menu item, right after NFC, with its own icon. No more Apps -> NFC -> scroll.
+My Amiibo Browser (NFC Figure Browser v1.4) is now built into the firmware as its own main-menu item, right after NFC, with its own icon and shown under its own name "NFC Figure Browser". No more Apps -> NFC -> scroll.
 
 - The update installs the full amiibo library to `/ext/nfc/Amiibo/By_Game/<Game>/...` (1,157 tags), the same folder layout the standalone app uses, so an existing collection is refreshed in place and anything you added yourself is kept.
 - The app lives at `/ext/apps/NFC/nfc_figure_browser.fap`, so it still shows under Apps -> NFC too. The old `amiibo_browser.fap` can be deleted.
