@@ -9,6 +9,7 @@ App(
         "morse_beacon",
         "lfrfid",
         "nfc",
+        "nfc_figure_browser",
         "subghz",
         "bad_usb",
         "u2f",

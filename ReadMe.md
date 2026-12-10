@@ -52,7 +52,14 @@ Morse Beacon is its own app in the main menu, with a dedicated beacon icon. It i
 - **Save Text to File** saves the current message as its own file in `/ext/subghz/morse_beacon/`, named after the message (for example `SOS_HELP.txt`). Each different message gets its own file; saving the same message again updates that file.
 - **Load Text from File** opens a scrollable list of your saved messages in `/ext/subghz/morse_beacon/`. Pick one and it becomes the current message. You can also drop your own pre-typed `.txt` files into that folder.
 
-### 4) Version
+### 4) Amiibo Browser app
+The NFC Figure Browser (AzureSky's amiibo browser) ships inside the firmware as its own main-menu entry, so there is no need to go through **Apps -> NFC** to reach it. The app itself is unchanged from the standalone release (v1.4); only the firmware wiring is new.
+- Location: **Main menu -> Amiibo Browser**, right after **NFC**, with the app's own icon.
+- The full amiibo library is bundled in the update package and installed to `/ext/nfc/Amiibo/By_Game/<Game>/...` (1,157 tags), the same folder layout the standalone app uses, so an existing collection there is simply refreshed and any files you added yourself are kept.
+- The app binary is installed to `/ext/apps/NFC/nfc_figure_browser.fap`, so it also still appears under **Apps -> NFC**. If you had the older `amiibo_browser.fap` in that folder you can delete it.
+- Baseline snapshots used by its reset feature stay in `/ext/apps_data/nfc_figure_browser/baseline`.
+
+### 5) Version
 The firmware reports itself as **6.0-AzureSky** in qFlipper, the mobile apps and the About screen. The RPC protocol version is read from `assets/protobuf/Changelog`, so qFlipper and the mobile apps connect normally regardless of repo tags.
 
 ## Building

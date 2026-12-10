@@ -1,0 +1,150 @@
+Filetype: Flipper NFC device
+Version: 2
+Device type: NTAG215
+UID: 04 B1 6A D2 6F 14 90
+ATQA: 44 00
+SAK: 00
+Signature: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Mifare version: 00 04 04 02 01 00 11 03
+Counter 0: 0
+Tearing 0: 00
+Counter 1: 0
+Tearing 1: 00
+Counter 2: 0
+Tearing 2: 00
+Pages total: 135
+Page 0: 04 B1 6A 57
+Page 1: D2 6F 14 90
+Page 2: 39 48 0F E0
+Page 3: F1 10 FF EE
+Page 4: A5 00 00 00
+Page 5: 30 F9 71 F8
+Page 6: EE 63 E2 FC
+Page 7: FC 98 6B 48
+Page 8: AB D3 9B CC
+Page 9: 5D 95 C5 CB
+Page 10: 2B 19 F5 74
+Page 11: 58 32 70 CB
+Page 12: 0E F3 E8 CA
+Page 13: AC 92 B4 0A
+Page 14: 81 0A B0 51
+Page 15: 6E 1E DC 06
+Page 16: 80 CF F8 59
+Page 17: 31 02 FB D4
+Page 18: 76 3E 2D 00
+Page 19: DB DD 1B A2
+Page 20: 2F 66 66 02
+Page 21: 00 00 00 04
+Page 22: 04 3F 1C 02
+Page 23: 0D 12 25 14
+Page 24: 9E D4 2C CC
+Page 25: FB 49 1E 29
+Page 26: 2E 87 B2 4E
+Page 27: 2A 9C A0 89
+Page 28: F2 4D A6 5A
+Page 29: 5D 49 15 F9
+Page 30: D5 52 E1 73
+Page 31: 38 70 AF 61
+Page 32: 1B F4 72 C5
+Page 33: F3 3B 93 A6
+Page 34: DB 36 1F 1B
+Page 35: A1 BD BE 11
+Page 36: B2 51 B6 FC
+Page 37: B8 2A A5 53
+Page 38: 0D 00 EC 76
+Page 39: 06 F6 CF D8
+Page 40: 2D EE 52 23
+Page 41: D4 9C DD AF
+Page 42: 7A 87 27 FE
+Page 43: 05 29 8D 10
+Page 44: 77 F0 00 5B
+Page 45: 09 71 16 95
+Page 46: DE 3F 9B 2C
+Page 47: D7 82 88 FA
+Page 48: 9E 4D 30 0E
+Page 49: 59 B6 03 3D
+Page 50: F8 72 D6 DB
+Page 51: 57 3A FF 59
+Page 52: 12 5C D0 CB
+Page 53: 99 64 05 00
+Page 54: 8F D7 BD D2
+Page 55: 2E 80 99 01
+Page 56: C8 CA 58 7B
+Page 57: 2D 76 DD 28
+Page 58: A6 36 37 D3
+Page 59: 89 C3 66 14
+Page 60: 19 D7 AD 8A
+Page 61: E3 CD AD D9
+Page 62: 9A 8F 63 2C
+Page 63: 46 67 F1 43
+Page 64: C5 A3 07 5D
+Page 65: 3F 42 12 62
+Page 66: 66 8B 97 A9
+Page 67: C6 49 FA 2E
+Page 68: A8 A9 43 7D
+Page 69: BC DD 68 14
+Page 70: 69 85 B9 5E
+Page 71: DB A4 A0 70
+Page 72: 72 08 78 70
+Page 73: 06 45 CC 7D
+Page 74: 7D A8 57 0F
+Page 75: 68 4F 5D AC
+Page 76: 2E 51 4A C3
+Page 77: 2B A5 DA 83
+Page 78: A7 86 07 D6
+Page 79: 33 7A 4C 0E
+Page 80: A1 EF F2 CD
+Page 81: F6 28 DB CC
+Page 82: E1 1C 6B 0E
+Page 83: 43 50 19 56
+Page 84: 72 2E C0 57
+Page 85: 1B 4F D1 47
+Page 86: 1D 6C 8C 53
+Page 87: E8 26 03 F2
+Page 88: 92 82 2A 04
+Page 89: EB 21 E1 CB
+Page 90: 5B 27 5A 25
+Page 91: 2D 2B 6D D7
+Page 92: 67 CB 96 D1
+Page 93: 92 2D 0E 13
+Page 94: 55 D5 38 CE
+Page 95: 97 22 FE A3
+Page 96: AB 66 9C FA
+Page 97: CD 55 34 54
+Page 98: A2 62 54 44
+Page 99: 8D C5 92 C3
+Page 100: BC 63 A6 2D
+Page 101: 69 E3 23 40
+Page 102: 26 0D 70 C8
+Page 103: 41 3D 1D 60
+Page 104: 82 CB 53 A9
+Page 105: 98 7C F2 B5
+Page 106: 29 5C FE BD
+Page 107: 1F 3F C8 3C
+Page 108: AA 09 B8 80
+Page 109: 64 9C 2C C3
+Page 110: F1 4C 12 F4
+Page 111: 39 18 2E 77
+Page 112: 7B EE 7E E4
+Page 113: 92 F4 2E 55
+Page 114: 29 AF 55 FD
+Page 115: 41 1A 79 3A
+Page 116: 93 5B DB 2A
+Page 117: A6 8B 78 9E
+Page 118: EA 05 2E 4A
+Page 119: 5D C4 8D 5F
+Page 120: 72 B3 D1 9A
+Page 121: D6 56 D0 2C
+Page 122: D2 08 84 80
+Page 123: 7A B4 9F 61
+Page 124: C3 DC CA 7D
+Page 125: B4 D9 43 70
+Page 126: 56 7E 33 E9
+Page 127: 5E 6D 01 7D
+Page 128: 60 E9 34 0F
+Page 129: 17 27 E7 E1
+Page 130: 01 00 0F BD
+Page 131: 00 00 00 04
+Page 132: 5F 00 00 00
+Page 133: C9 50 6C AA
+Page 134: 80 80 00 00
