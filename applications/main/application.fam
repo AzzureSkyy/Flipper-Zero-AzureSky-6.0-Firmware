@@ -12,6 +12,7 @@ App(
         "nfc_figure_browser",
         "subghz",
         "bad_usb",
+        "ham_text",
         "u2f",
         "archive",
         "themes",

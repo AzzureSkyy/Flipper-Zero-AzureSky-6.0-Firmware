@@ -59,7 +59,14 @@ The NFC Figure Browser (AzureSky's amiibo browser) ships inside the firmware as 
 - The app binary is installed to `/ext/apps/NFC/nfc_figure_browser.fap`, so it also still appears under **Apps -> NFC**. If you had the older `amiibo_browser.fap` in that folder you can delete it.
 - Baseline snapshots used by its reset feature stay in `/ext/apps_data/nfc_figure_browser/baseline`.
 
-### 5) Version
+### 5) HAM Text app
+HAM Text (Human Activity Mimic, AzureSky's revision of `flipper-ham` with the `.txt` file selector) ships inside the firmware as its own main-menu entry. Stock firmware does not include HAM at all. The app itself is unchanged from `AzzureSkyy/flipper-ham` v0.7; only the firmware wiring is new.
+- Location: **Main menu -> HAM Text**, right after **Bad USB**, with the app's own icon.
+- The app binary is installed to `/ext/apps/USB/ham_text.fap`, so it also still appears under **Apps -> USB**. If you had an older standalone `ham_text.fap` in that folder it is simply replaced.
+- Put the text files you want it to type in `/ext/apps_data/ham_text/`. Text files are **not** bundled with the update (they are personal); the app creates the folder and a default `profile.txt` on first launch, and existing files there are never touched by a firmware update.
+- Build note: the app's two icons (`I_ham`, `I_text_10px`) are compiled into the firmware icon library from `assets/icons/HamText/` instead of a per-app icon bundle, because main-menu (`MENUEXTERNAL`) apps cannot carry `fap_icon_assets`. The app's `#include <ham_icons.h>` is satisfied by a one-line forwarding header in `applications/main/ham_text/`; no app source was edited.
+
+### 6) Version
 The firmware reports itself as **6.0-AzureSky** in qFlipper, the mobile apps and the About screen. The RPC protocol version is read from `assets/protobuf/Changelog`, so qFlipper and the mobile apps connect normally regardless of repo tags.
 
 ## Building
