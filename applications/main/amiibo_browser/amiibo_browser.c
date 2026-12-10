@@ -19,11 +19,11 @@
 #define MAX_DEPTH    16
 #define ABOUT_INDEX  (UINT32_MAX - 1)
 
-#define TAG_PAGES    135
+#define AMIIBO_PAGES    135
 #define DATA_FIRST_PAGE 4
 #define DATA_LAST_PAGE  129
 #define MAX_FILE_SIZE   16384
-#define BASELINE_DIR    EXT_PATH("apps_data/nfc_figure_browser/baseline")
+#define BASELINE_DIR    EXT_PATH("apps_data/amiibo_browser/baseline")
 
 typedef enum {
     ViewMenu,
@@ -71,7 +71,7 @@ typedef struct {
     FuriString* emu_path;
     char emu_label[MAX_NAME_LEN];
     bool emu_active;
-    uint8_t snapshot[TAG_PAGES][4];
+    uint8_t snapshot[AMIIBO_PAGES][4];
     ResetState reset_state;
     volatile uint8_t auth_ok;
     volatile uint8_t auth_bad;
@@ -208,7 +208,7 @@ static uint8_t hex_val(char c) {
 }
 
 // Locates the 11-character value of every "Page N: XX XX XX XX" line. NUL-terminated buffer.
-static bool index_pages(char* buf, size_t size, char* values[TAG_PAGES]) {
+static bool index_pages(char* buf, size_t size, char* values[AMIIBO_PAGES]) {
     size_t i = 0;
     while(i < size) {
         char* line = buf + i;
@@ -219,7 +219,7 @@ static bool index_pages(char* buf, size_t size, char* values[TAG_PAGES]) {
             uint32_t n = 0;
             while(*p >= '0' && *p <= '9' && n < 1000) n = n * 10 + (*p++ - '0');
             char* v = p + 2;
-            if(*p == ':' && p[1] == ' ' && n < TAG_PAGES && v + 11 <= buf + size) {
+            if(*p == ':' && p[1] == ' ' && n < AMIIBO_PAGES && v + 11 <= buf + size) {
                 bool good = true;
                 for(int k = 0; k < 11; k++) {
                     good &= (k % 3 == 2) ? (v[k] == ' ') : is_hex(v[k]);
@@ -235,11 +235,11 @@ static bool index_pages(char* buf, size_t size, char* values[TAG_PAGES]) {
     return true;
 }
 
-static bool read_pages(App* app, const char* path, uint8_t pages[TAG_PAGES][4]) {
+static bool read_pages(App* app, const char* path, uint8_t pages[AMIIBO_PAGES][4]) {
     size_t size = 0;
     char* buf = read_all(app, path, &size);
     if(!buf) return false;
-    char* values[TAG_PAGES] = {0};
+    char* values[AMIIBO_PAGES] = {0};
     bool ok = index_pages(buf, size, values);
     if(ok) {
         for(size_t pg = DATA_FIRST_PAGE; pg <= DATA_LAST_PAGE; pg++) {
@@ -254,11 +254,11 @@ static bool read_pages(App* app, const char* path, uint8_t pages[TAG_PAGES][4]) 
 }
 
 // Rewrites only the data page lines (4-129) in place; every other byte of the file is untouched.
-static bool patch_file(App* app, const char* path, uint8_t pages[TAG_PAGES][4]) {
+static bool patch_file(App* app, const char* path, uint8_t pages[AMIIBO_PAGES][4]) {
     size_t size = 0;
     char* buf = read_all(app, path, &size);
     if(!buf) return false;
-    char* values[TAG_PAGES] = {0};
+    char* values[AMIIBO_PAGES] = {0};
     bool ok = index_pages(buf, size, values);
     if(ok) {
         static const char digits[] = "0123456789ABCDEF";
@@ -292,7 +292,7 @@ static bool ensure_baseline(App* app, const char* path) {
     bool ok = storage_file_exists(app->storage, furi_string_get_cstr(b));
     if(!ok) {
         storage_simply_mkdir(app->storage, EXT_PATH("apps_data"));
-        storage_simply_mkdir(app->storage, EXT_PATH("apps_data/nfc_figure_browser"));
+        storage_simply_mkdir(app->storage, EXT_PATH("apps_data/amiibo_browser"));
         storage_simply_mkdir(app->storage, BASELINE_DIR);
         ok = storage_common_copy(app->storage, path, furi_string_get_cstr(b)) == FSE_OK;
     }
@@ -302,7 +302,7 @@ static bool ensure_baseline(App* app, const char* path) {
 
 static void take_snapshot(App* app) {
     const MfUltralightData* d = live_data(app);
-    for(size_t pg = 0; pg < TAG_PAGES; pg++) {
+    for(size_t pg = 0; pg < AMIIBO_PAGES; pg++) {
         memcpy(app->snapshot[pg], d->page[pg].data, 4);
     }
 }
@@ -324,7 +324,7 @@ static bool data_changed(App* app) {
 static void persist_changes(App* app) {
     if(!data_changed(app)) return;
     const MfUltralightData* d = live_data(app);
-    uint8_t pages[TAG_PAGES][4];
+    uint8_t pages[AMIIBO_PAGES][4];
     for(size_t pg = DATA_FIRST_PAGE; pg <= DATA_LAST_PAGE; pg++) {
         memcpy(pages[pg], d->page[pg].data, 4);
     }
@@ -343,7 +343,7 @@ static bool reset_owner(App* app) {
     FuriString* b = furi_string_alloc();
     baseline_path(path, b);
     bool from_baseline = storage_file_exists(app->storage, furi_string_get_cstr(b));
-    uint8_t pages[TAG_PAGES][4];
+    uint8_t pages[AMIIBO_PAGES][4];
     bool ok = read_pages(app, from_baseline ? furi_string_get_cstr(b) : path, pages);
     furi_string_free(b);
     if(ok && from_baseline) ok = patch_file(app, path, pages);
@@ -395,7 +395,7 @@ static void draw_emulate_widget(App* app) {
 
     widget_reset(app->widget);
     widget_add_string_element(
-        app->widget, 64, 0, AlignCenter, AlignTop, FontPrimary, "Emulating figure");
+        app->widget, 64, 0, AlignCenter, AlignTop, FontPrimary, "Emulating amiibo");
     widget_add_string_multiline_element(
         app->widget, 64, 13, AlignCenter, AlignTop, FontSecondary, app->emu_label);
     widget_add_string_element(
@@ -414,7 +414,7 @@ static void start_emulation(App* app, const Entry* entry) {
     widget_reset(app->widget);
     bool ok = nfc_device_load(app->device, furi_string_get_cstr(file)) &&
               nfc_device_get_protocol(app->device) == NfcProtocolMfUltralight &&
-              live_data(app)->pages_total == TAG_PAGES;
+              live_data(app)->pages_total == AMIIBO_PAGES;
 
     if(ok) {
         furi_string_set(app->emu_path, file);
@@ -455,13 +455,13 @@ static void about_draw(Canvas* c, void* model) {
     int y = -*scroll;
     canvas_clear(c);
     canvas_set_font(c, FontPrimary);
-    canvas_draw_str_aligned(c, 64, y + 3, AlignCenter, AlignTop, "NFC Figure Browser");
+    canvas_draw_str_aligned(c, 64, y + 3, AlignCenter, AlignTop, "Amiibo Browser");
     canvas_set_font(c, FontSecondary);
     static const char* const lines[] = {
-        "Not affiliated with or",
-        "endorsed by Nintendo.",
-        "Characters are (c) their",
-        "respective owners.",
+        "Amiibo is a trademark of",
+        "Nintendo. Characters are",
+        "(c) Nintendo. All rights",
+        "reserved.",
     };
     for(size_t i = 0; i < sizeof(lines) / sizeof(lines[0]); i++) {
         canvas_draw_str_aligned(c, 64, y + 18 + i * 10, AlignCenter, AlignTop, lines[i]);
@@ -526,7 +526,7 @@ static void build_menu(App* app) {
     char header[MAX_NAME_LEN];
     bool at_root = furi_string_cmp_str(app->path, ROOT_PATH) == 0;
     if(at_root) {
-        strlcpy(header, "Games", sizeof(header));
+        strlcpy(header, "Amiibo - Games", sizeof(header));
     } else {
         display_name(slash ? slash + 1 : p, header, sizeof(header), false);
     }
@@ -593,7 +593,7 @@ static bool navigation_callback(void* context) {
     return true;
 }
 
-int32_t nfc_figure_browser_app(void* p) {
+int32_t amiibo_browser_app(void* p) {
     UNUSED(p);
     App* app = malloc(sizeof(App));
     memset(app, 0, sizeof(App));

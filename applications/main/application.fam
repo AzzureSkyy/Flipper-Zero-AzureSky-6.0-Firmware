@@ -9,7 +9,7 @@ App(
         "morse_beacon",
         "lfrfid",
         "nfc",
-        "nfc_figure_browser",
+        "amiibo_browser",
         "subghz",
         "bad_usb",
         "ham_text",

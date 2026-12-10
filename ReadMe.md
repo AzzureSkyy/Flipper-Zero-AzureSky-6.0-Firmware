@@ -53,11 +53,11 @@ Morse Beacon is its own app in the main menu, with a dedicated beacon icon. It i
 - **Load Text from File** opens a scrollable list of your saved messages in `/ext/subghz/morse_beacon/`. Pick one and it becomes the current message. You can also drop your own pre-typed `.txt` files into that folder.
 
 ### 4) Amiibo Browser app
-The NFC Figure Browser (AzureSky's amiibo browser) ships inside the firmware as its own main-menu entry, so there is no need to go through **Apps -> NFC** to reach it. The app itself is unchanged from the standalone release (v1.4); only the firmware wiring is new.
-- Location: **Main menu -> NFC Figure Browser**, right after **NFC**, with the app's own icon. The app keeps its own name, version, author and About screen exactly as in the standalone release.
+Amiibo Browser (AzureSky's amiibo browser) ships inside the firmware as its own main-menu entry, so there is no need to go through **Apps -> NFC** to reach it. The app itself is the standalone v1.3 release, unchanged; only the firmware wiring is new.
+- Location: **Main menu -> Amiibo Browser**, right after **NFC**, with the app's own icon. The app's name, version, author and About screen are exactly as in the standalone v1.3 release and must stay that way.
 - The full amiibo library is bundled in the update package and installed to `/ext/nfc/Amiibo/By_Game/<Game>/...` (1,157 tags), the same folder layout the standalone app uses, so an existing collection there is simply refreshed and any files you added yourself are kept.
-- The app binary is installed to `/ext/apps/NFC/nfc_figure_browser.fap`, so it also still appears under **Apps -> NFC**. If you had the older `amiibo_browser.fap` in that folder you can delete it.
-- Baseline snapshots used by its reset feature stay in `/ext/apps_data/nfc_figure_browser/baseline`.
+- The app binary is installed to `/ext/apps/NFC/amiibo_browser.fap`, so it also still appears under **Apps -> NFC**. If you had `nfc_figure_browser.fap` in that folder from an earlier build you can delete it.
+- Baseline snapshots used by its reset feature stay in `/ext/apps_data/amiibo_browser/baseline`.
 
 ### 5) HAM Text app
 HAM Text (Human Activity Mimic, AzureSky's revision of `flipper-ham` with the `.txt` file selector) ships inside the firmware as its own main-menu entry. Stock firmware does not include HAM at all. The app itself is unchanged from `AzzureSkyy/flipper-ham` v0.7; only the firmware wiring is new.
