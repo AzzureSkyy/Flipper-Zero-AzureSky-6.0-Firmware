@@ -1,6 +1,6 @@
 App(
 	appid="nfc_figure_browser",
-	name="Amiibo Browser",
+	name="NFC Figure Browser",
 	apptype=FlipperAppType.MENUEXTERNAL,
 	entry_point="nfc_figure_browser_app",
 	targets=["f7"],

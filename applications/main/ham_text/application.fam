@@ -8,6 +8,7 @@ App(
 	icon="A_HamText_14",
 	stack_size=6144,
 	order=71,
+	resources="resources",
 	sources=["*.c"],
 	fap_libs=["assets"],
 	fap_category="USB",

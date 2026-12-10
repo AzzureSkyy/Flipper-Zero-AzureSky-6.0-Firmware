@@ -54,7 +54,7 @@ Morse Beacon is its own app in the main menu, with a dedicated beacon icon. It i
 
 ### 4) Amiibo Browser app
 The NFC Figure Browser (AzureSky's amiibo browser) ships inside the firmware as its own main-menu entry, so there is no need to go through **Apps -> NFC** to reach it. The app itself is unchanged from the standalone release (v1.4); only the firmware wiring is new.
-- Location: **Main menu -> Amiibo Browser**, right after **NFC**, with the app's own icon.
+- Location: **Main menu -> NFC Figure Browser**, right after **NFC**, with the app's own icon. The app keeps its own name, version, author and About screen exactly as in the standalone release.
 - The full amiibo library is bundled in the update package and installed to `/ext/nfc/Amiibo/By_Game/<Game>/...` (1,157 tags), the same folder layout the standalone app uses, so an existing collection there is simply refreshed and any files you added yourself are kept.
 - The app binary is installed to `/ext/apps/NFC/nfc_figure_browser.fap`, so it also still appears under **Apps -> NFC**. If you had the older `amiibo_browser.fap` in that folder you can delete it.
 - Baseline snapshots used by its reset feature stay in `/ext/apps_data/nfc_figure_browser/baseline`.
@@ -63,7 +63,7 @@ The NFC Figure Browser (AzureSky's amiibo browser) ships inside the firmware as 
 HAM Text (Human Activity Mimic, AzureSky's revision of `flipper-ham` with the `.txt` file selector) ships inside the firmware as its own main-menu entry. Stock firmware does not include HAM at all. The app itself is unchanged from `AzzureSkyy/flipper-ham` v0.7; only the firmware wiring is new.
 - Location: **Main menu -> HAM Text**, right after **Bad USB**, with the app's own icon.
 - The app binary is installed to `/ext/apps/USB/ham_text.fap`, so it also still appears under **Apps -> USB**. If you had an older standalone `ham_text.fap` in that folder it is simply replaced.
-- Put the text files you want it to type in `/ext/apps_data/ham_text/`. Text files are **not** bundled with the update (they are personal); the app creates the folder and a default `profile.txt` on first launch, and existing files there are never touched by a firmware update.
+- The text library from `flipper-ham_revision/apps_data/ham` (7 books, ~3.2 MB) is bundled in the update package and installed to `/ext/apps_data/ham_text/`, the folder the app reads from. Files you add there yourself are kept; the app's `profile.txt` (settings + last-picked book) is **not** shipped, so an update never resets it. The app creates `profile.txt` on first launch.
 - Build note: the app's two icons (`I_ham`, `I_text_10px`) are compiled into the firmware icon library from `assets/icons/HamText/` instead of a per-app icon bundle, because main-menu (`MENUEXTERNAL`) apps cannot carry `fap_icon_assets`. The app's `#include <ham_icons.h>` is satisfied by a one-line forwarding header in `applications/main/ham_text/`; no app source was edited.
 
 ### 6) Version
