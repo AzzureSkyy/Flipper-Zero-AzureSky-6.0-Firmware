@@ -2,15 +2,17 @@
 #include <furi_hal_version.h>
 #include <furi.h>
 
+// Unrestricted region used by custom firmware: every frequency is allowed.
+// Power stays at the hardware maximum; duty cycle is not limited.
 const FuriHalRegion furi_hal_region_zero = {
     .country_code = "00",
     .bands_count = 1,
     .bands = {
         {
             .start = 0,
-            .end = 1000000000,
+            .end = UINT32_MAX,
             .power_limit = 12,
-            .duty_cycle = 50,
+            .duty_cycle = 100,
         },
     }};
 
@@ -71,13 +73,6 @@ const FuriHalRegion furi_hal_region_jp = {
             .duty_cycle = 50,
         }}};
 
-static const FuriHalRegion* const furi_hal_static_regions[] = {
-    [FuriHalVersionRegionUnknown] = &furi_hal_region_zero,
-    [FuriHalVersionRegionEuRu] = &furi_hal_region_eu_ru,
-    [FuriHalVersionRegionUsCaAu] = &furi_hal_region_us_ca_au,
-    [FuriHalVersionRegionJp] = &furi_hal_region_jp,
-};
-
 static FuriHalRegion* furi_hal_dynamic_region;
 static FuriMutex* furi_hal_dynamic_region_mutex;
 
@@ -87,20 +82,8 @@ void furi_hal_region_init(void) {
 }
 
 const FuriHalRegion* furi_hal_region_get(void) {
-    const FuriHalVersionRegion region = furi_hal_version_get_hw_region();
-    const FuriHalRegion* ret;
-
-    furi_check(furi_mutex_acquire(furi_hal_dynamic_region_mutex, FuriWaitForever) == FuriStatusOk);
-
-    if(region < FuriHalVersionRegionWorld && furi_hal_dynamic_region == NULL) {
-        ret = furi_hal_static_regions[region];
-    } else {
-        ret = furi_hal_dynamic_region;
-    }
-
-    furi_check(furi_mutex_release(furi_hal_dynamic_region_mutex) == FuriStatusOk);
-
-    return ret;
+    // Custom firmware: always unrestricted, regardless of hardware or SD region data.
+    return &furi_hal_region_zero;
 }
 
 void furi_hal_region_set(FuriHalRegion* region) {
