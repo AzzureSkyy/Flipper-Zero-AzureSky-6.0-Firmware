@@ -66,7 +66,21 @@ HAM Text (Human Activity Mimic, AzureSky's revision of `flipper-ham` with the `.
 - The text library from `flipper-ham_revision/apps_data/ham` (7 books, ~3.2 MB) is bundled in the update package and installed to `/ext/apps_data/ham_text/`, the folder the app reads from. Files you add there yourself are kept; the app's `profile.txt` (settings + last-picked book) is **not** shipped, so an update never resets it. The app creates `profile.txt` on first launch.
 - Build note: the app's two icons (`I_ham`, `I_text_10px`) are compiled into the firmware icon library from `assets/icons/HamText/` instead of a per-app icon bundle, because main-menu (`MENUEXTERNAL`) apps cannot carry `fap_icon_assets`. The app's `#include <ham_icons.h>` is satisfied by a one-line forwarding header in `applications/main/ham_text/`; no app source was edited.
 
-### 6) Version
+### 6) Battery-saving power optimizations
+The firmware includes adaptive power polling to reduce idle battery drain without weakening safety checks:
+- On battery while idle, only the USB-presence register is checked each second.
+- Full fuel-gauge and charger readings run every 10 seconds during normal idle operation.
+- Polling automatically returns to once per second when USB is connected, OTG is active, the battery is at 10% or below, or low-battery shutdown is pending.
+- Explicit battery-information requests always force a fresh reading.
+- An unused desktop scene tick wakeup was removed.
+- Release builds default to `DEBUG = 0` in `fbt_options.py`.
+
+For additional on-device savings, lower **LCD Backlight** and **Backlight Time** under Settings -> LCD and Notifications, and disable Bluetooth when it is not needed.
+
+### 7) Built-in Marauder GUI and Live GPS
+The Marauder GUI is compiled into the firmware as a built-in main-menu application. Its GPS menu includes a **Live GPS** screen that parses `RMC`, `GGA`, and `GLL` NMEA sentences over the existing Marauder UART connection. It displays fix status, coordinates, speed, course, altitude, and satellite count without opening a second serial port.
+
+### 8) Version
 The firmware reports itself as **6.0-AzureSky** in qFlipper, the mobile apps and the About screen. The RPC protocol version is read from `assets/protobuf/Changelog`, so qFlipper and the mobile apps connect normally regardless of repo tags.
 
 ## Building
