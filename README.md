@@ -28,4 +28,25 @@ My Amiibo Browser (v1.3) is now built into the firmware as its own main-menu ite
 - The app lives at `/ext/apps/NFC/amiibo_browser.fap`, so it still shows under Apps -> NFC too. If an earlier build left `nfc_figure_browser.fap` there, it can be deleted.
 - The app itself is unchanged from https://github.com/AzzureSkyy/flipper-amiibo-browser.
 
+## Battery-saving power optimizations
+
+The firmware includes adaptive power polling to reduce idle battery drain while preserving safety checks:
+
+- On battery while idle, only the USB-presence register is checked each second.
+- Full fuel-gauge and charger readings run every 10 seconds during normal idle operation.
+- Polling returns to once per second when USB is connected, OTG is active, the battery is at 10% or below, or low-battery shutdown is pending.
+- Explicit battery-information requests always force a fresh reading.
+- An unused desktop scene tick wakeup was removed.
+- Release builds default to `DEBUG = 0` in `fbt_options.py`.
+
+For additional savings, lower **LCD Backlight** and **Backlight Time** under Settings -> LCD and Notifications, and disable Bluetooth when it is not needed.
+
+## Built-in Marauder GUI and Live GPS
+
+The Marauder GUI is compiled directly into the firmware as a built-in main-menu application. It is not installed as a standalone `apps/GPIO` FAP when using this firmware build.
+
+Its GPS menu includes **Live GPS**, which parses `RMC`, `GGA`, and `GLL` NMEA sentences over the existing Marauder UART connection and displays fix status, coordinates, speed, course, altitude, and satellite count. It sends `nmea` when opened and `stopscan` when exited, without opening a second serial port.
+
+An older standalone `marauder_gui.fap` may still be present under `apps/GPIO` from a previous manual installation, but it is separate from the built-in application and can be removed to avoid duplicate entries.
+
 Install: qFlipper -> Install from file -> `install-ready/AzureSky-build.tgz`, or copy the `install-ready` files to the SD update folder and run `update.fuf`.
