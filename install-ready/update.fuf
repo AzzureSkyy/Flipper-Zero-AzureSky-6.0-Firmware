@@ -4,7 +4,7 @@ Info: local
 Target: 7
 Loader: updater.bin
 # little-endian hex!
-Loader CRC: 2F C8 34 CA
+Loader CRC: E6 16 6F FC
 Firmware: firmware.dfu
 Radio: radio.bin
 Radio address: 00 70 0D 08
