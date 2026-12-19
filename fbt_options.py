@@ -12,7 +12,8 @@ TARGET_HW = 7
 ## Optimize for size
 COMPACT = 1
 ## Optimize for debugging experience
-DEBUG = 1
+## Release builds (0) spend less CPU time awake, which saves battery
+DEBUG = 0
 
 # Suffix to add to files when building distribution
 # If OS environment has DIST_SUFFIX set, it will be used instead

@@ -36,6 +36,7 @@ struct Power {
     bool is_otg_requested;
     uint8_t battery_level;
     uint8_t power_off_timeout;
+    uint8_t idle_poll_ticks;
 };
 
 typedef enum {

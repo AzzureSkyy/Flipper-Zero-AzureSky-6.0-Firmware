@@ -16,6 +16,12 @@ You can combine multiple animation packs into one larger playlist by merging the
 - Ensure every `Name:` entry has a matching animation directory with required assets.
 - Keep `Min/Max level` and `Min/Max butthurt` ranges aligned so entries stay eligible together.
 
+### 3) Battery savings
+- Power service: while on battery and idle, only a single USB-presence register is probed each second; the full fuel-gauge/charger readout runs every 10 seconds. It returns to every second automatically when USB is attached, OTG is on, the battery is at 10% or below, or a low-battery shutdown is pending. Battery info requests always get fresh data.
+- Desktop no longer wakes twice per second for an unused scene tick.
+- Release builds (`DEBUG = 0`) are now the default in `fbt_options.py`.
+- Biggest wins you control on-device: lower **LCD Backlight** and **Backlight Time** in Settings → LCD and Notifications, and turn Bluetooth off when not needed.
+
 ## Building
 
 From repository root:

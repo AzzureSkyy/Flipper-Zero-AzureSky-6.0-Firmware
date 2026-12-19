@@ -11,6 +11,11 @@
 #define POWER_OFF_TIMEOUT_S  (90U)
 #define POWER_POLL_PERIOD_MS (1000UL)
 
+// Battery saver: on battery with nothing going on, read the full gauge/charger
+// register set only every N poll periods instead of every period
+#define POWER_IDLE_FULL_POLL_TICKS (10U)
+#define POWER_LOW_CHARGE_THRESHOLD (10U)
+
 #define POWER_VBUS_LOW_THRESHOLD   (4.0f)
 #define POWER_HEALTH_LOW_THRESHOLD (70U)
 
@@ -168,6 +173,30 @@ static void power_check_battery_level_change(Power* power) {
     }
 }
 
+static void power_poll(Power* power) {
+    power->idle_poll_ticks = 0;
+
+    // Update data from gauge and charger
+    const bool need_refresh = power_update_info(power);
+    // Check low battery level
+    power_check_low_battery(power);
+    // Check and notify about charging state
+    power_check_charging_state(power);
+    // Check and notify about battery level change
+    power_check_battery_level_change(power);
+    // Update battery view port
+    if(need_refresh) {
+        view_port_update(power->battery_view_port);
+    }
+}
+
+static bool power_is_fast_poll_required(Power* power) {
+    // The USB voltage probe is a single register read, so it goes last
+    return power->battery_low || power->is_otg_requested || power->info.is_otg_enabled ||
+           !power->info.gauge_is_ok || (power->info.charge <= POWER_LOW_CHARGE_THRESHOLD) ||
+           (power->info.voltage_vbus > 0.0f) || (furi_hal_power_get_usb_voltage() > 0.0f);
+}
+
 static void power_handle_shutdown(Power* power) {
     furi_hal_power_off();
     // Notify user if USB is plugged
@@ -209,6 +238,10 @@ static void power_message_callback(FuriEventLoopObject* object, void* context) {
         power_handle_reboot(msg.boot_mode);
         break;
     case PowerMessageTypeGetInfo:
+        // Cached data may be a few seconds old in idle polling mode
+        if(power->idle_poll_ticks) {
+            power_poll(power);
+        }
         *msg.power_info = power->info;
         break;
     case PowerMessageTypeIsBatteryHealthy:
@@ -254,18 +287,11 @@ static void power_tick_callback(void* context) {
     furi_assert(context);
     Power* power = context;
 
-    // Update data from gauge and charger
-    const bool need_refresh = power_update_info(power);
-    // Check low battery level
-    power_check_low_battery(power);
-    // Check and notify about charging state
-    power_check_charging_state(power);
-    // Check and notify about battery level change
-    power_check_battery_level_change(power);
-    // Update battery view port
-    if(need_refresh) {
-        view_port_update(power->battery_view_port);
+    if(power_is_fast_poll_required(power) ||
+       ++power->idle_poll_ticks >= POWER_IDLE_FULL_POLL_TICKS) {
+        power_poll(power);
     }
+
     // Check OTG status, disable in case of a fault
     if(furi_hal_power_check_otg_fault()) {
         FURI_LOG_E(TAG, "OTG fault detected, disabling OTG");
@@ -288,6 +314,7 @@ static Power* power_alloc(void) {
     // State initialization
     power->power_off_timeout = POWER_OFF_TIMEOUT_S;
     power->show_battery_low_warning = true;
+    power->idle_poll_ticks = 0;
     // Gui
     Gui* gui = furi_record_open(RECORD_GUI);
 
@@ -309,7 +336,8 @@ static Power* power_alloc(void) {
         FuriEventLoopEventIn,
         power_message_callback,
         power);
-    furi_event_loop_tick_set(power->event_loop, 1000, power_tick_callback, power);
+    furi_event_loop_tick_set(
+        power->event_loop, furi_ms_to_ticks(POWER_POLL_PERIOD_MS), power_tick_callback, power);
 
     return power;
 }

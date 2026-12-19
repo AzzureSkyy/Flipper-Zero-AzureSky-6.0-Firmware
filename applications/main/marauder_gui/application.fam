@@ -1,0 +1,18 @@
+# For details & more options, see documentation/AppManifests.md in firmware repo
+
+App(
+    appid="marauder_gui",  # Must be unique
+    name="Marauder GUI",  # Displayed in menus
+    apptype=FlipperAppType.MENUEXTERNAL,
+    entry_point="marauder_gui_app",
+    targets=["f7"],
+    stack_size=2 * 1024,
+    fap_category="GPIO",
+    requires=["gui", "storage"],
+    cdefines=["timegm=mktime"],
+    fap_libs=["assets"],
+    fap_version="1.2",
+    fap_icon="marauder_gui.png",  # 10x10 1-bit PNG
+    fap_description="ESP32 Marauder companion app with integrated live NMEA GPS screen",
+    fap_author="mel4mi & AzureSky",
+)
