@@ -6,6 +6,7 @@ App(
     apptype=FlipperAppType.MENUEXTERNAL,
     entry_point="marauder_gui_app",
     targets=["f7"],
+    icon="A_MarauderSkull_14",
     stack_size=2 * 1024,
     fap_category="GPIO",
     requires=["gui", "storage"],
