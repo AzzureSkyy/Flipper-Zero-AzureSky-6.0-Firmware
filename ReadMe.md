@@ -78,7 +78,7 @@ The firmware includes adaptive power polling to reduce idle battery drain withou
 For additional on-device savings, lower **LCD Backlight** and **Backlight Time** under Settings -> LCD and Notifications, and disable Bluetooth when it is not needed.
 
 ### 7) Built-in Marauder GUI and Live GPS
-The firmware registers Marauder GUI as a main-menu application with a dedicated, simplified 14x14 skull icon based on the official ESP32 Marauder artwork. It installs its bundled FAP to `/ext/apps/GPIO/marauder_gui.fap`. Its GPS menu includes a **Live GPS** screen that parses `RMC`, `GGA`, and `GLL` NMEA sentences over the existing Marauder UART connection. It displays fix status, coordinates, speed, course, altitude, and satellite count without opening a second serial port.
+The firmware registers Marauder GUI as a main-menu application with a clean, high-contrast 14x14 skull icon. It installs its bundled FAP to `/ext/apps/GPIO/marauder_gui.fap`. Its GPS menu includes a **Live GPS** screen that parses `RMC`, `GGA`, and `GLL` NMEA sentences over the existing Marauder UART connection. It displays fix status, coordinates, speed, course, altitude, and satellite count without opening a second serial port.
 
 ### 8) Version
 The firmware reports itself as **6.0-AzureSky** in qFlipper, the mobile apps and the About screen. The RPC protocol version is read from `assets/protobuf/Changelog`, so qFlipper and the mobile apps connect normally regardless of repo tags.
