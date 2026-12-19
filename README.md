@@ -43,10 +43,8 @@ For additional savings, lower **LCD Backlight** and **Backlight Time** under Set
 
 ## Built-in Marauder GUI and Live GPS
 
-The Marauder GUI is compiled directly into the firmware as a built-in main-menu application. It is not installed as a standalone `apps/GPIO` FAP when using this firmware build.
+The firmware registers Marauder GUI as a main-menu application and the update installs its bundled FAP to `/ext/apps/GPIO/marauder_gui.fap`. The main-menu entry launches that packaged FAP, so both the firmware and resource portions of the update must be installed.
 
 Its GPS menu includes **Live GPS**, which parses `RMC`, `GGA`, and `GLL` NMEA sentences over the existing Marauder UART connection and displays fix status, coordinates, speed, course, altitude, and satellite count. It sends `nmea` when opened and `stopscan` when exited, without opening a second serial port.
-
-An older standalone `marauder_gui.fap` may still be present under `apps/GPIO` from a previous manual installation, but it is separate from the built-in application and can be removed to avoid duplicate entries.
 
 Install: qFlipper -> Install from file -> `install-ready/AzureSky-build.tgz`, or copy the `install-ready` files to the SD update folder and run `update.fuf`.
