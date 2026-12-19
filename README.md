@@ -43,7 +43,7 @@ For additional savings, lower **LCD Backlight** and **Backlight Time** under Set
 
 ## Built-in Marauder GUI and Live GPS
 
-The firmware registers Marauder GUI as a main-menu application with a dedicated, simplified 14x14 skull icon based on the official MIT-licensed ESP32 Marauder artwork. The update installs its bundled FAP to `/ext/apps/GPIO/marauder_gui.fap`. The main-menu entry launches that packaged FAP, so both the firmware and resource portions of the update must be installed.
+The firmware registers Marauder GUI as a main-menu application with a clean, high-contrast 14x14 skull icon. The update installs its bundled FAP to `/ext/apps/GPIO/marauder_gui.fap`. The main-menu entry launches that packaged FAP, so both the firmware and resource portions of the update must be installed.
 
 Its GPS menu includes **Live GPS**, which parses `RMC`, `GGA`, and `GLL` NMEA sentences over the existing Marauder UART connection and displays fix status, coordinates, speed, course, altitude, and satellite count. It sends `nmea` when opened and `stopscan` when exited, without opening a second serial port.
 
