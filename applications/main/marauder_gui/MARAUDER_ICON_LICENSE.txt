@@ -1,4 +1,4 @@
-The main-menu Marauder skull icon is derived from this ESP32 Marauder artwork:
+The main-menu Marauder skull icon is a simplified adaptation based on this ESP32 Marauder artwork:
 https://github.com/justcallmekoko/ESP32Marauder/blob/master/pictures/marauder_skull_patch_04_full_final.png
 
 MIT License
