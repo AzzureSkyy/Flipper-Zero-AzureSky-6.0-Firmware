@@ -24,9 +24,9 @@ You can combine multiple animation packs into one larger playlist by merging the
 
 ### 4) Built-in Marauder GUI with Live GPS
 - The Marauder GUI companion app (`applications/main/marauder_gui`) is registered as a main-menu
-  application with a dedicated 14x14 Marauder skull icon derived from the official MIT-licensed
-  ESP32 Marauder artwork. Its FAP is bundled with the update and installed to
-  `/ext/apps/GPIO/marauder_gui.fap`; the main-menu entry launches that packaged FAP.
+  application with a dedicated 14x14 sideways open-jaw skull and three mouth trails derived from
+  the official MIT-licensed ESP32 Marauder patch artwork. Its FAP is bundled with the update and
+  installed to `/ext/apps/GPIO/marauder_gui.fap`; the main-menu entry launches that packaged FAP.
 - A new **Live GPS** screen has been added to the GPS menu. It parses `RMC`, `GGA`, and `GLL` NMEA
   sentences from the same Marauder UART connection used by the rest of the GUI (no second serial
   port is opened), showing fix validity, latitude/longitude, speed, course, altitude, and satellite
