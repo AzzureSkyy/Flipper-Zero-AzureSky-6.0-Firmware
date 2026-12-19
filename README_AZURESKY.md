@@ -22,6 +22,19 @@ You can combine multiple animation packs into one larger playlist by merging the
 - Release builds (`DEBUG = 0`) are now the default in `fbt_options.py`.
 - Biggest wins you control on-device: lower **LCD Backlight** and **Backlight Time** in Settings → LCD and Notifications, and turn Bluetooth off when not needed.
 
+### 4) Built-in Marauder GUI with Live GPS
+- The Marauder GUI companion app (`applications/main/marauder_gui`) is now compiled directly into
+  this firmware as a built-in menu application, so it appears in the main menu without installing
+  a separate `.fap`.
+- A new **Live GPS** screen has been added to the GPS menu. It parses `RMC`, `GGA`, and `GLL` NMEA
+  sentences from the same Marauder UART connection used by the rest of the GUI (no second serial
+  port is opened), showing fix validity, latitude/longitude, speed, course, altitude, and satellite
+  count in real time.
+- Selecting Live GPS sends `nmea` to the ESP32 Marauder board to start streaming sentences, and
+  leaving the screen sends `stopscan` to stop it.
+- All existing Marauder GUI features (Wi-Fi, Bluetooth, PCAP, terminal, Evil Portal, SSID spam,
+  wordlist prober, etc.) are unchanged; see the Marauder GUI project README for feature details.
+
 ## Building
 
 From repository root:
